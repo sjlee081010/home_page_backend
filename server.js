@@ -1,10 +1,18 @@
 const express = require('express');
+require("dotenv").config();
+
+const port = process.env.PORT;
 const app = express();
-const PORT = 3000;
 
 app.use(express.json());
 let posts = [];
 let id = 1;
+
+app.get('/', (request, response) => {
+    response.json({
+        "접속": "안녕하세요",
+    });
+})
 
 app.get('/posts', (request, response) => {
     response.json(posts);
@@ -46,6 +54,6 @@ app.delete('/posts/:id', (request, response) => {
     response.json({ message: '삭제' });
 });
 
-app.listen(PORT, ()=>{
-    console.log('http://localhost:'+PORT);
+app.listen(port, ()=>{
+    console.log('http://localhost:'+port);
 })
